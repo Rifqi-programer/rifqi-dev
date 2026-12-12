@@ -230,76 +230,62 @@ function ProjectCard({
             ))}
           </div>
 
-          <div
-            style={
-              shouldReduce ? undefined : { transform: "translateZ(10px)" }
-            }
-            className="relative mt-auto flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-hairline pt-4"
-          >
-            {project.mobileAppId && (
-              <motion.button
-                type="button"
-                whileTap={shouldReduce ? undefined : { scale: 0.97 }}
-                transition={SPRING_TAP}
-                onClick={() => onOpenMobileApp(project.mobileAppId as string)}
-                className="group/link inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-ink transition-colors hover:text-terracotta"
-              >
-                Buka di Layar HP
-                <span className="transition-transform duration-200 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5">
-                  ↑
-                </span>
-              </motion.button>
-            )}
+          {(project.mobileAppId || project.downloadUrl || project.liveUrl) && (
+            <div
+              style={
+                shouldReduce ? undefined : { transform: "translateZ(10px)" }
+              }
+              className="relative mt-auto flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-hairline pt-4"
+            >
+              {project.mobileAppId && (
+                <motion.button
+                  type="button"
+                  whileTap={shouldReduce ? undefined : { scale: 0.97 }}
+                  transition={SPRING_TAP}
+                  onClick={() => onOpenMobileApp(project.mobileAppId as string)}
+                  className="group/link inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-ink transition-colors hover:text-terracotta"
+                >
+                  Buka di Layar HP
+                  <span className="transition-transform duration-200 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5">
+                    ↑
+                  </span>
+                </motion.button>
+              )}
 
-            {project.downloadUrl && (
-              <motion.a
-                href={project.downloadUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                whileTap={shouldReduce ? undefined : { scale: 0.97 }}
-                transition={SPRING_TAP}
-                className="group/link inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-slate transition-colors hover:text-terracotta"
-              >
-                <Download className="h-3.5 w-3.5" strokeWidth={2.2} />
-                <span>Download APK</span>
-                <span className="transition-transform duration-200 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5">
-                  ↗
-                </span>
-              </motion.a>
-            )}
+              {project.downloadUrl && (
+                <motion.a
+                  href={project.downloadUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileTap={shouldReduce ? undefined : { scale: 0.97 }}
+                  transition={SPRING_TAP}
+                  className="group/link inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-slate transition-colors hover:text-terracotta"
+                >
+                  <Download className="h-3.5 w-3.5" strokeWidth={2.2} />
+                  <span>Download APK</span>
+                  <span className="transition-transform duration-200 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5">
+                    ↗
+                  </span>
+                </motion.a>
+              )}
 
-            {project.repoUrl && (
-              <motion.a
-                href={project.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                whileTap={shouldReduce ? undefined : { scale: 0.97 }}
-                transition={SPRING_TAP}
-                className="group/link inline-flex min-h-[44px] items-center gap-1.5 text-xs font-medium text-slate transition-colors hover:text-ink"
-              >
-                Source Code
-                <span className="transition-transform duration-200 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5">
-                  ↗
-                </span>
-              </motion.a>
-            )}
-
-            {project.liveUrl && (
-              <motion.a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                whileTap={shouldReduce ? undefined : { scale: 0.97 }}
-                transition={SPRING_TAP}
-                className="group/link inline-flex min-h-[44px] items-center gap-1.5 text-xs font-medium text-slate transition-colors hover:text-ink"
-              >
-                Demo
-                <span className="transition-transform duration-200 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5">
-                  ↗
-                </span>
-              </motion.a>
-            )}
-          </div>
+              {project.liveUrl && (
+                <motion.a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileTap={shouldReduce ? undefined : { scale: 0.97 }}
+                  transition={SPRING_TAP}
+                  className="group/link inline-flex min-h-[44px] items-center gap-1.5 text-xs font-medium text-slate transition-colors hover:text-ink"
+                >
+                  Demo
+                  <span className="transition-transform duration-200 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5">
+                    ↗
+                  </span>
+                </motion.a>
+              )}
+            </div>
+          )}
         </Scroll3DContentLayer>
         </TactileShardSurface>
       </Scroll3DStage>

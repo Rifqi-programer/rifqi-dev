@@ -35,7 +35,6 @@ export const projectsData: ProjectEntry[] = [
     description:
       "Platform e-commerce dengan autentikasi dua peran serta CRUD katalog produk dan transaksi yang dinamis.",
     techStack: ["Laravel", "PHP", "MySQL", "Bootstrap"],
-    repoUrl: "https://github.com/Rifqi-programer",
   },
   {
     id: "sistem-absensi-online",
@@ -45,7 +44,6 @@ export const projectsData: ProjectEntry[] = [
     description:
       "Aplikasi presensi siswa dan karyawan dengan hak akses terpisah, upload surat izin, dan validasi jam absen otomatis.",
     techStack: ["Laravel", "MySQL", "JavaScript", "MVC"],
-    repoUrl: "https://github.com/Rifqi-programer",
   },
   {
     id: "sistem-parkir-digital",
@@ -55,7 +53,6 @@ export const projectsData: ProjectEntry[] = [
     description:
       "Manajemen parkir dengan dashboard admin, pencatatan keluar-masuk kendaraan, dan penghitungan tarif otomatis.",
     techStack: ["Laravel", "MySQL", "Bootstrap", "CRUD"],
-    repoUrl: "https://github.com/Rifqi-programer",
   },
   {
     id: "sonara-android",

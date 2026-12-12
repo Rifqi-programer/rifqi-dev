@@ -66,6 +66,18 @@ export default function ContactFooter() {
     }
   };
 
+  const gmailWebComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${portfolioIdentity.email}`;
+
+  const handleEmailLinkClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (
+      typeof navigator !== "undefined" &&
+      /android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent)
+    ) {
+      event.preventDefault();
+      window.location.href = `mailto:${portfolioIdentity.email}`;
+    }
+  };
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -124,7 +136,10 @@ export default function ContactFooter() {
               </p>
 
               <a
-                href={`mailto:${portfolioIdentity.email}`}
+                href={gmailWebComposeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={handleEmailLinkClick}
                 className="group relative mt-7 inline-flex min-h-[44px] max-w-full items-center gap-3 border-b border-white/30 pb-2 font-display text-base font-bold tracking-tight text-canvas transition-colors hover:text-terracotta sm:text-lg"
               >
                 <span className="truncate">{portfolioIdentity.email}</span>
@@ -196,7 +211,10 @@ export default function ContactFooter() {
                     Email
                   </p>
                   <a
-                    href={`mailto:${portfolioIdentity.email}`}
+                    href={gmailWebComposeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={handleEmailLinkClick}
                     className="mt-0.5 flex min-h-[44px] items-center truncate text-sm font-bold text-ink transition-colors hover:text-terracotta"
                   >
                     {portfolioIdentity.email}
@@ -276,6 +294,7 @@ export default function ContactFooter() {
                 href={portfolioIdentity.gmailComposeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={handleEmailLinkClick}
                 whileTap={shouldReduce ? undefined : { scale: 0.985 }}
                 transition={SPRING_TAP}
                 className="group flex min-h-[56px] items-center justify-between gap-3 py-4"
