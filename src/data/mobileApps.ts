@@ -27,7 +27,7 @@ export const mobileApps: MobileAppEntry[] = [
     tagline:
       "Pemutar musik Android lokal dengan tema OLED, lirik tersinkron, dan Dynamic Island.",
     iconSrc: "/apps/sonara-icon.png",
-    repoUrl: "https://github.com/Rifqi-programer",
+    repoUrl: "https://github.com/rifqii-dev",
   },
 ];
 

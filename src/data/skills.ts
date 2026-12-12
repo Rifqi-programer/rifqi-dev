@@ -25,8 +25,8 @@ export const portfolioIdentity = {
    */
   profileImage: "/images/profile.jpg",
   email: "rifqijubelas@gmail.com",
-  githubUrl: "https://github.com/Rifqi-programer",
-  githubLabel: "github.com/Rifqi-programer",
+  githubUrl: "https://github.com/rifqii-dev",
+  githubLabel: "github.com/rifqii-dev",
   instagramUrl: "https://instagram.com/im.rifqii",
   instagramLabel: "@im.rifqii",
   gmailComposeUrl:
